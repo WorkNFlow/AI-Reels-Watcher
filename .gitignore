@@ -1,0 +1,21 @@
+# Личные настройки и критерии
+config.yaml
+criteria.md
+
+# Данные и результаты (не пушь свои таблицы в публичный репозиторий!)
+buffer/
+state/
+output/
+
+# Скомпилированный бинарник macOS
+src/macos/ig_capture
+
+# Мусор
+*.mp4
+*.m4a
+*.webm
+*.png
+__pycache__/
+*.pyc
+.DS_Store
+.env

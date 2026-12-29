@@ -1,0 +1,59 @@
+# Скопируй этот файл в config.yaml и настрой под себя
+
+# Режим работы:
+#   auto   — на macOS использует native (ScreenCaptureKit), на Windows/Linux — cdp
+#   native — только macOS (ScreenCaptureKit + Vision OCR + Apple Events)
+#   cdp    — универсальный (Windows/Linux/macOS через Chrome --remote-debugging-port=9222 + ffmpeg)
+backend: auto
+
+browser:
+  app_name: "Google Chrome"
+  cdp_url: "http://127.0.0.1:9222"
+  reels_url: "https://www.instagram.com/reels/"
+  return_home_url: "https://www.instagram.com/"
+
+instagram:
+  min_likes: 5000
+  # Если количество лайков скрыто или OCR не уверен, записывать ли ролик всё равно
+  fail_open_on_unknown_likes: true
+  # Ограничения записи одного Reel (сек)
+  min_record_seconds: 6
+  max_record_seconds: 60
+  # Сколько секунд срезать с конца, если сработал детектор повтора (loop)
+  trim_tail_seconds: 1.0
+  # Случайная пауза между роликами (сек)
+  pause_between_reels_min: 1.5
+  pause_between_reels_max: 3.5
+  # Максимум файлов в buffer/ready/, после которого сборщик ждёт анализатор
+  max_ready_buffer: 12
+  # Сколько роликов проверить за один запуск (0 = без лимита)
+  default_batch_size: 20
+
+# Для Windows/Linux (backend: cdp)
+cdp_capture:
+  # Настройки ffmpeg для записи экрана + аудио (оставь "auto" для автоподбора по ОС)
+  audio_device: "auto"
+  # Если пусто — пишется весь основной экран (лучше развернуть Chrome на весь экран)
+  video_size: ""
+  fps: 15
+
+# Целевые пропорции твоих ниш (для analytics.md)
+target_niche_mix:
+  tech: 70
+  content creating: 10
+  money making: 10
+  fitness: 10
+
+# Кластеры тем для автоматического поиска трендов в analytics.md
+# Добавляй сюда свои ключевые слова по нише!
+trend_clusters:
+  "Пример: нейросети и дизайн":
+    - "ai design"
+    - "вайбкод"
+    - "chatgpt"
+    - "claude"
+  "Пример: рост блога и списки":
+    - "3 признака"
+    - "5 видео"
+    - "7 правил"
+    - "чек-лист"
